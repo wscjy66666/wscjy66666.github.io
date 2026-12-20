@@ -1,11 +1,11 @@
 {
-  "version": "1.0.20",
-  "published_at": "2026-12-20T21:18:25+08:00",
-  "notes": "检查更新改为读取公开 version.json（仓库保持私有）。",
-  "url": "https://github.com/wscjy66666/yanyun-helper/releases/tag/v1.0.20",
+  "version": "1.0.21",
+  "published_at": "2026-12-20T21:48:25+08:00",
+  "notes": "燕云后台助手 1.0.21（Windows x64 安装包，无需单独安装 Python）\n\n新增「设置 → 录制脚本包」：\n- 导出录制脚本包：把「游戏内操作」里录制的任务演示（按键/鼠标记录 + 画面帧）整理成一个 zip，按任务分层，附清单、录制说明（每个任务怎么录）和离线录制导览页；按任务勾选导出，导出副本去掉 account_id，不含登录凭证、配置或账本。\n- 导入录制脚本包：只写入本机对应录制目录；相同录制自动跳过，重名但内容不同另存为 -2/-3，不覆盖本地录制；导入后生成并打开本机录制导览。\n- 命令行：--list-recordings / --export-recordings ZIP / --import-recordings ZIP / --recording-task。\n\n安装版数据保存在本机 %LOCALAPPDATA%/YanyunHelper/private。请先阅读包内「先读我.html」与「首次连接.html」。\n",
+  "url": "https://github.com/wscjy66666/yanyun-helper/releases/tag/v1.0.21",
   "assets": [
-    "YanyunHelper-Setup-1.0.20-win64.exe",
-    "YanyunHelper-1.0.20-分享包.zip",
+    "YanyunHelper-Setup-1.0.21-win64.exe",
+    "YanyunHelper-1.0.21-分享包.zip",
     "SHA256SUMS.txt"
   ]
 }
