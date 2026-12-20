@@ -1,11 +1,11 @@
 {
-  "version": "1.0.19",
-  "published_at": "2026-12-20T20:59:08+08:00",
-  "notes": "任务链开关、设置页与检查更新、UI 升级。",
-  "url": "https://github.com/wscjy66666/yanyun-helper/releases/tag/v1.0.19",
+  "version": "1.0.20",
+  "published_at": "2026-12-20T21:18:25+08:00",
+  "notes": "检查更新改为读取公开 version.json（仓库保持私有）。",
+  "url": "https://github.com/wscjy66666/yanyun-helper/releases/tag/v1.0.20",
   "assets": [
-    "YanyunHelper-Setup-1.0.19-win64.exe",
-    "YanyunHelper-1.0.19-分享包.zip",
+    "YanyunHelper-Setup-1.0.20-win64.exe",
+    "YanyunHelper-1.0.20-分享包.zip",
     "SHA256SUMS.txt"
   ]
 }
