@@ -1,11 +1,11 @@
 {
-  "version": "1.0.22",
-  "published_at": "2026-12-20T22:07:29+08:00",
-  "notes": "燕云后台助手 1.0.22（Windows x64 安装包，无需单独安装 Python）\n\n本次更新：\n- 重写《使用说明.html》《先读我.html》与《首次连接.html》：写成照着点就能用的图文手册——分享包文件清单、安装与 Windows 拦截提示、认识六个页签和每个按钮、逐步连接自己的账号（含排查表与 HAR 备用方式）、开启定时、任务链与游戏内任务说明、录制脚本包导入/导出三步、检查更新、数据备份与卸载、常见问题；内嵌 1.0.22 界面截图。\n- 录制脚本包里的「录制说明.md」和「录制导览.html」也补全了：朋友三步导入、导入后会怎样（自动跳过/另存不覆盖、只是教程）、每个任务怎么录。\n- 设置 → 检查更新：发现新版本时提示向分享者索取新版安装包（发布仓库为私有），覆盖安装保留本机记录。\n\n安装版数据保存在本机 %LOCALAPPDATA%/YanyunHelper/private。请先阅读包内「先读我.html」，连接账号看「首次连接.html」。\n",
-  "url": "https://github.com/wscjy66666/yanyun-helper/releases/tag/v1.0.22",
+  "version": "1.0.23",
+  "published_at": "2026-12-22T23:34:05+08:00",
+  "notes": "燕云后台助手 Windows 安装包。\n\n安装版无需单独安装 Python；数据保存在本机 %LOCALAPPDATA%/YanyunHelper/private。\n请先阅读包内「先读我.html」与「首次连接.html」。",
+  "url": "https://github.com/wscjy66666/yanyun-helper/releases/tag/v1.0.23",
   "assets": [
-    "YanyunHelper-Setup-1.0.22-win64.exe",
-    "YanyunHelper-1.0.22-分享包.zip",
+    "YanyunHelper-Setup-1.0.23-win64.exe",
+    "YanyunHelper-1.0.23-分享包.zip",
     "SHA256SUMS.txt"
   ]
 }
