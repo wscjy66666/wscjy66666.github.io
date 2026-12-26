@@ -1,14 +1,14 @@
 {
-  "version": "1.0.28",
-  "published_at": "2026-12-27T00:46:49+08:00",
-  "notes": "燕云后台助手 1.0.28 Windows 安装包。\n\n本次更新：\n- 自动更新安全加固：安装包文件名启用严格白名单（仅字母、数字、点、下划线、连字符 + .exe），拒绝引号、空格、路径分隔符与 cmd 元字符，阻断公开 version.json 被利用进行命令注入或目录穿越，校验失败即停止更新。\n- 发版一致性：公开 version.json 始终按 GitHub Release 线上实际附件的 SHA-256 同步；线上附件与本地包不同时默认不覆盖，避免校验值错配导致更新失败。CI 构建 Release 后可在配置 PUBLIC_VERSION_TOKEN 时自动同步 version.json。\n- 跨进程写入更稳：private/ 下的 JSON 与 DPAPI 状态文件统一改为「唯一临时文件 + Windows 占用重试」的原子写，避免界面与提权短登录执行器同时写同一临时文件造成冲突或丢失。\n- 视觉识别底座统一：新增共享 OCR 底座（统一引擎缓存、RGB→BGR 通道、文本规范化与关键词匹配），做菜与每日签到的视觉解析迁移至共享底座，减少重复加载与同一文案识别不一致。\n- 构建与自测：CI 构建产物改用独立 worktree 存储，修复构建结果回报标签连续失败；自测闸门改为阻塞式（全量单测 + 覆盖率基线不回退 + 改动行 90% 覆盖率 + 共享判据影响面 + 证据帧回放）。\n\n保留 1.0.27 修复：\n- 更新令牌文件损坏或换机后，检查更新、诊断日志上报不再报错，损坏令牌按未保存处理。\n- 公开 version.json 包含 installer_url、installer_sha256、installer_name，只读令牌自动下载、SHA-256 校验与静默安装可正常使用。\n\n保留 1.0.26 新增：只读更新令牌自动更新\n- 「设置 → 版本与更新」保存维护者提供的细粒度只读 PAT（DPAPI 加密存本机）；发现新版后用该令牌从私有 Release 下载，逐字节校验 SHA-256 后静默覆盖安装并重启助手。\n- 令牌只在 HTTPS 下发给 github.com / api.github.com，重定向到 CDN 时不带令牌，不写入日志或诊断报告，可随时清除或撤销。\n\n安装版无需单独安装 Python；数据保存在本机 %LOCALAPPDATA%/YanyunHelper/private。\n请先阅读包内「先读我.html」与「首次连接.html」。\n",
-  "url": "https://github.com/wscjy66666/yanyun-helper/releases/tag/v1.0.28",
+  "version": "1.0.29",
+  "published_at": "2026-12-27T01:45:44+08:00",
+  "notes": "燕云后台助手 1.0.29 Windows 安装包。\n\n本次更新：\n- 百业货运代打：新增百业货运流程（校准驱动，每周 3 轮），核对周进度、材料清单与商店报价；购买/提交前先落盘待核对记录，确认扣款、库存/限购、持有量/到账与面板进度后才记账。单价、数量、次数均有上限，报价超限、余额不足或上轮状态不明即停止并如实回报。已接入每日任务链（百业活动之后、风沙酒肆之前、炸鱼之前）、日报与录制指引。\n- 失败留证与证据帧回放手册：新增《失败留证与证据帧回放操作手册》，规范实机任务失败后保存失败帧、登记 evidence-cases.json、strict 回放与基线更新的操作步骤，并说明与共享判据影响面审查、自测闸门的联动规则。\n- 证据回放脚本修正：留证目录改为按项目根目录拼接，单测在临时目录运行时不再写入真实 private；回放基线仅在所有用例通过时写入，存在缺失/失败/错误即拒绝，避免旧的通过记录被覆盖；--module 过滤改按模块名主干匹配，清单写裸模块名或带 .py 均可命中。\n\n保留 1.0.28 更新：\n- 自动更新安全加固：安装包文件名启用严格白名单，拒绝引号、空格、路径分隔符与 cmd 元字符；公开 version.json 始终按 GitHub Release 线上实际附件的 SHA-256 同步，线上附件与本地包不同时默认不覆盖。\n- 跨进程写入更稳：private/ 下 JSON 与 DPAPI 状态文件统一改为「唯一临时文件 + Windows 占用重试」的原子写。\n- 视觉识别底座统一：共享 OCR 底座统一引擎缓存、RGB→BGR 通道、文本规范化与关键词匹配。\n- 自测闸门阻塞化：全量单测 + 覆盖率基线不回退 + 改动行 90% 覆盖率 + 共享判据影响面 + 证据帧回放。\n\n安装版无需单独安装 Python；数据保存在本机 %LOCALAPPDATA%/YanyunHelper/private。\n请先阅读包内「先读我.html」与「首次连接.html」。\n",
+  "url": "https://github.com/wscjy66666/yanyun-helper/releases/tag/v1.0.29",
   "assets": [
-    "YanyunHelper-Setup-1.0.28-win64.exe",
-    "YanyunHelper-1.0.28-分享包.zip",
+    "YanyunHelper-Setup-1.0.29-win64.exe",
+    "YanyunHelper-1.0.29-分享包.zip",
     "SHA256SUMS.txt"
   ],
-  "installer_url": "https://github.com/wscjy66666/yanyun-helper/releases/download/v1.0.28/YanyunHelper-Setup-1.0.28-win64.exe",
-  "installer_sha256": "d412fc97eecdf5e14dbc0fcfa21fe0b6f7e637aebda8056f0344b484910fa7bc",
-  "installer_name": "YanyunHelper-Setup-1.0.28-win64.exe"
+  "installer_url": "https://github.com/wscjy66666/yanyun-helper/releases/download/v1.0.29/YanyunHelper-Setup-1.0.29-win64.exe",
+  "installer_sha256": "a0ddb2d1c68ad159f6c5bbefb4266cd440dd6468579ac23f3c817408f369c754",
+  "installer_name": "YanyunHelper-Setup-1.0.29-win64.exe"
 }
