@@ -1,14 +1,14 @@
 {
-  "version": "1.0.27",
-  "published_at": "2026-12-26T00:41:08+08:00",
-  "notes": "燕云后台助手 1.0.27 Windows 安装包。\n\n本次修复：\n- 更新令牌文件损坏或换机后，「设置 → 版本与更新」检查更新、诊断日志上报不再报错，损坏令牌按未保存处理。\n- 发布脚本写出的公开 version.json 补全 installer_url、installer_sha256、installer_name，只读令牌自动下载、SHA-256 校验与静默安装可正常使用。\n\n保留 1.0.26 新增：安装包继续保存在私有仓库，改用只读更新令牌自动下载\n- 「设置 → 版本与更新」新增「只读更新令牌」：保存维护者提供的细粒度 PAT（仅授权私有仓库 Contents 只读，DPAPI 加密存本机）。\n- 发现新版后使用该令牌从私有 Release 下载安装包，逐字节校验公开 version.json 中的 SHA-256 后静默覆盖安装并重启助手。\n- 令牌只在 HTTPS 下发给 github.com / api.github.com，重定向到 CDN 时不带令牌，不写入日志或诊断报告，可随时清除或撤销。\n- 详见 docs/自动更新使用说明.md。\n\n保留 1.0.25 新增：自动检查更新\n- 启动时自动检查公开版本信息（每 6 小时一次）；正在执行每日任务时不安装，避免打断任务。\n- 自动更新开关默认开启，可在设置页关闭；仍保留浏览器打开发布页的手动方式。\n\n保留 1.0.24 新增：诊断日志与问题上报\n- 关键节点统一开关（设置 → 诊断日志与问题上报），默认关闭，不影响原有任务。\n- 自动记录任务链关键节点、自动分析首个异常与慢节点并给出排查建议。\n- 双重脱敏：令牌、账号、手机号、邮箱、用户目录等不写入、不上传。\n- 两种交付方式：上传至 GitHub Issues（令牌 DPAPI 加密保存，支持失败自动上传）或导出脱敏 .md 报告。\n\n安装版无需单独安装 Python；数据保存在本机 %LOCALAPPDATA%/YanyunHelper/private。\n请先阅读包内「先读我.html」与「首次连接.html」。\n",
-  "url": "https://github.com/wscjy66666/yanyun-helper/releases/tag/v1.0.27",
+  "version": "1.0.28",
+  "published_at": "2026-12-27T00:46:49+08:00",
+  "notes": "燕云后台助手 1.0.28 Windows 安装包。\n\n本次更新：\n- 自动更新安全加固：安装包文件名启用严格白名单（仅字母、数字、点、下划线、连字符 + .exe），拒绝引号、空格、路径分隔符与 cmd 元字符，阻断公开 version.json 被利用进行命令注入或目录穿越，校验失败即停止更新。\n- 发版一致性：公开 version.json 始终按 GitHub Release 线上实际附件的 SHA-256 同步；线上附件与本地包不同时默认不覆盖，避免校验值错配导致更新失败。CI 构建 Release 后可在配置 PUBLIC_VERSION_TOKEN 时自动同步 version.json。\n- 跨进程写入更稳：private/ 下的 JSON 与 DPAPI 状态文件统一改为「唯一临时文件 + Windows 占用重试」的原子写，避免界面与提权短登录执行器同时写同一临时文件造成冲突或丢失。\n- 视觉识别底座统一：新增共享 OCR 底座（统一引擎缓存、RGB→BGR 通道、文本规范化与关键词匹配），做菜与每日签到的视觉解析迁移至共享底座，减少重复加载与同一文案识别不一致。\n- 构建与自测：CI 构建产物改用独立 worktree 存储，修复构建结果回报标签连续失败；自测闸门改为阻塞式（全量单测 + 覆盖率基线不回退 + 改动行 90% 覆盖率 + 共享判据影响面 + 证据帧回放）。\n\n保留 1.0.27 修复：\n- 更新令牌文件损坏或换机后，检查更新、诊断日志上报不再报错，损坏令牌按未保存处理。\n- 公开 version.json 包含 installer_url、installer_sha256、installer_name，只读令牌自动下载、SHA-256 校验与静默安装可正常使用。\n\n保留 1.0.26 新增：只读更新令牌自动更新\n- 「设置 → 版本与更新」保存维护者提供的细粒度只读 PAT（DPAPI 加密存本机）；发现新版后用该令牌从私有 Release 下载，逐字节校验 SHA-256 后静默覆盖安装并重启助手。\n- 令牌只在 HTTPS 下发给 github.com / api.github.com，重定向到 CDN 时不带令牌，不写入日志或诊断报告，可随时清除或撤销。\n\n安装版无需单独安装 Python；数据保存在本机 %LOCALAPPDATA%/YanyunHelper/private。\n请先阅读包内「先读我.html」与「首次连接.html」。\n",
+  "url": "https://github.com/wscjy66666/yanyun-helper/releases/tag/v1.0.28",
   "assets": [
-    "YanyunHelper-Setup-1.0.27-win64.exe",
-    "YanyunHelper-1.0.27-分享包.zip",
+    "YanyunHelper-Setup-1.0.28-win64.exe",
+    "YanyunHelper-1.0.28-分享包.zip",
     "SHA256SUMS.txt"
   ],
-  "installer_url": "https://github.com/wscjy66666/yanyun-helper/releases/download/v1.0.27/YanyunHelper-Setup-1.0.27-win64.exe",
-  "installer_sha256": "6987c0bc6d222fa3ddad0d23b555f0d5354bcb127bf48eb0ede61a7903f5af7a",
-  "installer_name": "YanyunHelper-Setup-1.0.27-win64.exe"
+  "installer_url": "https://github.com/wscjy66666/yanyun-helper/releases/download/v1.0.28/YanyunHelper-Setup-1.0.28-win64.exe",
+  "installer_sha256": "d412fc97eecdf5e14dbc0fcfa21fe0b6f7e637aebda8056f0344b484910fa7bc",
+  "installer_name": "YanyunHelper-Setup-1.0.28-win64.exe"
 }
