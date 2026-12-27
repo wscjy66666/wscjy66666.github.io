@@ -1,14 +1,14 @@
 {
-  "version": "1.0.34",
-  "published_at": "2026-12-27T17:40:13+08:00",
-  "notes": "燕云后台助手 Windows 安装包。\n\n安装版无需单独安装 Python；数据保存在本机 %LOCALAPPDATA%/YanyunHelper/private。\n请先阅读包内「先读我.html」与「首次连接.html」。",
-  "url": "https://github.com/wscjy66666/yanyun-helper/releases/tag/v1.0.34",
+  "version": "1.0.35",
+  "published_at": "2026-12-27T17:40:29+08:00",
+  "notes": "燕云后台助手 1.0.35 Windows 安装包。\n\n本次更新：\n- 修复刚升级到新版本后自动更新「毫无反应」：更新检查记录以前只存检查时间，新版首次启动会沿用旧版本的记录，被 6 小时节流直接跳过，表现就是装完新版一直不检查、不升级。现在检查记录带上版本号，版本变化后第一次启动立即重新检查；旧记录没有版本号也会补查一次。\n\n保留 1.0.34 更新：\n- 验证 1.0.33 的自动更新链路。\n\n保留 1.0.33 更新：\n- 修复自动更新一直提示「当前有任务正在执行」：job.lock 是创建后长期保留的锁文件，旧逻辑只看文件是否存在，跑过一次任务后就永远判定忙碌，更新按钮再也不会生效。现改为按 Windows 文件锁实测是否真有任务在跑；残留锁文件不再阻止更新。\n\n保留 1.0.32 更新：\n- 修复手动「立即执行短登录」失败后不自动重试：失败会排 1 分钟重试，但重试等待与桌面解锁等待刷新官方状态时，看到登录鹅毛已领取就提前退出，手动实测从未真正重试。现手动执行会强制按录制走完全部进入步骤，自动任务仍保持「已达标不重复开客户端」。\n\n保留 1.0.31 更新：\n- 修复自动更新下载失败（HTTP 401/403/404）：旧版直接请求 github.com 的 Release 下载页，该地址只认浏览器会话 Cookie，不认令牌，私有仓库对匿名请求一律返回 404。新版改为先用只读令牌经 GitHub REST API 查到安装包资源，再按 API 返回的签名 CDN 地址下载；令牌仍只发给 github.com 与 api.github.com，跳转后不再携带，SHA-256 校验不变。\n- 自测脚本修复：Windows 上 C:\\Windows\\System32 下存在 git.exe 占位别名时，Python 子进程调用 git 会以 WinError 5 拒绝访问，现改用 PATH 解析出的 git 绝对路径，覆盖率闸门不再中断。\n\n保留 1.0.30 更新：\n- Windows 自测闸门修复：证据回放用例的留证路径断言改为跨平台比较，消除 Windows 上 `test_cli_record_failure_and_replay` 的路径分隔符误报。\n- 离线单测覆盖补强：新增 Tkinter UI、录制窗口、只读诊断/回放分析、Win32 输入门控及中小账本模块的离线单测，全项目行覆盖率由 60.2% 提升至 70.5%，全量单测 1288 项通过。\n\n保留 1.0.29 更新：\n- 百业货运代打：新增百业货运流程（校准驱动，每周 3 轮），核对周进度、材料清单与商店报价；购买/提交前先落盘待核对记录，确认扣款、库存/限购、持有量/到账与面板进度后才记账。单价、数量、次数均有上限，报价超限、余额不足或上轮状态不明即停止并如实回报。已接入每日任务链（百业活动之后、风沙酒肆之前、炸鱼之前）、日报与录制指引。\n- 失败留证与证据帧回放手册：新增《失败留证与证据帧回放操作手册》，规范实机任务失败后保存失败帧、登记 evidence-cases.json、strict 回放与基线更新的操作步骤，并说明与共享判据影响面审查、自测闸门的联动规则。\n- 证据回放脚本修正：留证目录改为按项目根目录拼接，单测在临时目录运行时不再写入真实 private；回放基线仅在所有用例通过时写入，存在缺失/失败/错误即拒绝，避免旧的通过记录被覆盖；--module 过滤改按模块名主干匹配，清单写裸模块名或带 .py 均可命中。\n\n保留 1.0.28 更新：\n- 自动更新安全加固：安装包文件名启用严格白名单，拒绝引号、空格、路径分隔符与 cmd 元字符；公开 version.json 始终按 GitHub Release 线上实际附件的 SHA-256 同步，线上附件与本地包不同时默认不覆盖。\n- 跨进程写入更稳：private/ 下 JSON 与 DPAPI 状态文件统一改为「唯一临时文件 + Windows 占用重试」的原子写。\n- 视觉识别底座统一：共享 OCR 底座统一引擎缓存、RGB→BGR 通道、文本规范化与关键词匹配。\n- 自测闸门阻塞化：全量单测 + 覆盖率基线不回退 + 改动行 90% 覆盖率 + 共享判据影响面 + 证据帧回放。\n\n安装版无需单独安装 Python；数据保存在本机 %LOCALAPPDATA%/YanyunHelper/private。\n请先阅读包内「先读我.html」与「首次连接.html」。\n",
+  "url": "https://github.com/wscjy66666/yanyun-helper/releases/tag/v1.0.35",
   "assets": [
-    "YanyunHelper-Setup-1.0.34-win64.exe",
-    "YanyunHelper-1.0.34-分享包.zip",
+    "YanyunHelper-Setup-1.0.35-win64.exe",
+    "YanyunHelper-1.0.35-分享包.zip",
     "SHA256SUMS.txt"
   ],
-  "installer_url": "https://github.com/wscjy66666/yanyun-helper/releases/download/v1.0.34/YanyunHelper-Setup-1.0.34-win64.exe",
-  "installer_sha256": "272adebb82a1b616e2ef9d054351d1de6f571d3263113a00775c64f782b39062",
-  "installer_name": "YanyunHelper-Setup-1.0.34-win64.exe"
+  "installer_url": "https://github.com/wscjy66666/yanyun-helper/releases/download/v1.0.35/YanyunHelper-Setup-1.0.35-win64.exe",
+  "installer_sha256": "6bd26a72d061cda84ed8b281cb161028b6de1dd6be190927e16d09df8e547ba7",
+  "installer_name": "YanyunHelper-Setup-1.0.35-win64.exe"
 }
