@@ -1,6 +1,6 @@
 {
   "version": "1.0.40",
-  "published_at": "2026-12-28T20:22:14+08:00",
+  "published_at": "2026-12-29T01:32:08+08:00",
   "notes": "燕云后台助手 Windows 安装包。\n\n安装版无需单独安装 Python；数据保存在本机 %LOCALAPPDATA%/YanyunHelper/private。\n请先阅读包内「先读我.html」与「首次连接.html」。",
   "url": "https://github.com/wscjy66666/yanyun-helper/releases/tag/v1.0.40",
   "assets": [
@@ -9,6 +9,6 @@
     "SHA256SUMS.txt"
   ],
   "installer_url": "https://github.com/wscjy66666/yanyun-helper/releases/download/v1.0.40/YanyunHelper-Setup-1.0.40-win64.exe",
-  "installer_sha256": "e17fdffc3b505cd987ffa9e6954f6a7980be9ae444e96d93234035703f7523d3",
+  "installer_sha256": "d1b40d6733706caf96459c7833192301005d134e193af83d5bd26f18c9645378",
   "installer_name": "YanyunHelper-Setup-1.0.40-win64.exe"
 }
